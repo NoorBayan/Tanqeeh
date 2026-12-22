@@ -22,9 +22,9 @@ pip install Tanqeeh
 
 ## Usage 📝
 ```python
-import Tanqeeh
+from Tanqeeh import Tanqeeh
 
-cleaner = tanqeeh()
+cleaner = Tanqeeh()
 text = "مرررررحبااااا 🌟🌟 هذاااا نص تجريبي !!!! يحتوي على ١٢٣ وأرقام ورموز @#*&"
 cleaned_text = cleaner.full_clean(text)
 print(cleaned_text)
@@ -60,4 +60,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 Contributions, issues, and feature requests are welcome! Feel free to open an issue or submit a pull request.
 
 ## Contact 📬
-For inquiries or support, reach out via [GitHub Issues](https://github.com/your-repo/issues).
+For inquiries or support, reach out via [GitHub Issues](https://github.com/NoorBayan/Tanqeeh/issues).
