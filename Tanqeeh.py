@@ -1,8 +1,6 @@
 # coding: utf8
 from __future__ import unicode_literals
-import os
 import re
-import pyarabic.araby as araby
 
 class Tanqeeh:
     def __init__(self, stopwords=None):
@@ -40,7 +38,7 @@ class Tanqeeh:
         return re.sub(f'([\u0600-\u06FF])\u0652[{valid_diacritics.replace("\u0652", "")}]', r'\1', text)
 
     def remove_numbers(self, text):
-        return re.sub(r'[0-9٠-٩]', '', text)
+        return re.sub(r'[0-9٠-٩۰-۹]', '', text)
 
     def remove_punctuation(self, text):
         return re.sub(r'[،؛؟!:.,"\'\[\]\(\){}<>«»—ـ]', '', text)
@@ -59,7 +57,7 @@ class Tanqeeh:
         return re.sub(r'([،؛؟!:.])(\S)', r'\1 \2', text)
 
     def remove_emojis(self, text):
-        emoji_pattern = re.compile("["u"\U0001F600-\U0001F64F"u"\U0001F300-\U0001F5FF"u"\U0001F680-\U0001F6FF"u"\U0001F700-\U0001F77F"u"\U0001F780-\U0001F7FF"u"\U0001F800-\U0001F8FF"u"\U0001F900-\U0001F9FF"u"\U0001FA00-\U0001FA6F"u"\U0001FA70-\U0001FAFF"u"\U00002702-\U000027B0"u"\U000024C2-\U0001F251"]+", flags=re.UNICODE)
+        emoji_pattern = re.compile("[\U0001F600-\U0001F64F\U0001F300-\U0001F5FF\U0001F680-\U0001F6FF\U0001F700-\U0001F77F\U0001F780-\U0001F7FF\U0001F800-\U0001F8FF\U0001F900-\U0001F9FF\U0001FA00-\U0001FA6F\U0001FA70-\U0001FAFF\u2702-\u27B0\u24C2-\U0001F251]+", flags=re.UNICODE)
         return emoji_pattern.sub('', text)
 
     def remove_latin_chars(self, text):
@@ -75,7 +73,9 @@ class Tanqeeh:
         return ' '.join(word for word in text.split() if len(word) > min_length)
 
     def replace_numbers_with_words(self, text):
-        return ''.join(self.num_dict[char] if char in self.num_dict else char for char in text)
+        digits = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+        text = text.translate(digits)
+        return self.remove_extra_spaces(re.sub(r"[0-9]", lambda m: " " + self.num_dict[m.group()] + " ", text))
 
     def remove_foreign_words(self, text):
         return re.sub(r'\b[a-zA-Z]+\b', '', text)
